@@ -8,11 +8,11 @@ using MTA open data (data.ny.gov):
   - Elevator and Escalator Asset Inventory (94fv-bak7)
   - Subway Hourly Ridership, Beginning 2025 (5wq4-mkjj), last 12 months
 
-Run from the repo root:  python analysis/analysis.py
+Run:  python analysis.py
 """
 import pandas as pd, numpy as np
 
-D = "data/"
+D = ""
 machines = pd.read_csv(D + "machines.csv")      # one row per elevator/escalator, 12-month totals
 stations = pd.read_csv(D + "stations.csv")      # station complex id, name, borough
 riders   = pd.read_csv(D + "ridership.csv")     # 12-month entries per station complex
@@ -62,4 +62,4 @@ age["breakdowns_per_year"] = age.breakdowns_per_year.round(0)
 age["uptime"] = (1 - age.hours_lost / age.total_hours).round(3)
 print(age[["machines", "breakdowns_per_year", "uptime"]])
 
-s.to_csv("data/stations_ranked.csv", index=False)
+s.to_csv("stations_ranked.csv", index=False)

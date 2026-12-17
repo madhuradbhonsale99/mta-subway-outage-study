@@ -4,7 +4,7 @@ An independent analysis of public MTA data that ranks subway stations by how man
 
 **[View the interactive dashboard](https://madhuradbhonsale99.github.io/mta-subway-outage-study/)** · [PDF report](MTA_Subway_Repair_Priorities_Report.pdf)
 
-![Dashboard overview](images/overview.png)
+![Dashboard overview](overview.png)
 
 ## Key findings
 
@@ -17,7 +17,7 @@ An independent analysis of public MTA data that ranks subway stations by how man
 
 Elevator age showed no clear effect on breakdowns. Systemwide uptime has recovered since 2019, when escalators fell to 88.8%.
 
-![Findings](images/findings.png)
+![Findings](findings.png)
 
 ## Approach
 
@@ -41,19 +41,19 @@ Elevator age showed no clear effect on breakdowns. Systemwide uptime has recover
 ```
 index.html                         Interactive dashboard (single file, no install needed)
 MTA_Subway_Repair_Priorities_Report.pdf
-analysis/analysis.py               Reproduces the headline numbers
-data/machines.csv                  12-month outage totals per machine
-data/stations.csv                  Station complex names and boroughs
-data/ridership.csv                 12-month entries per station complex
-data/asset_inventory.csv           Install year and attributes per machine
-data/monthly_availability.csv      Systemwide monthly uptime, 2015 to 2026
+analysis.py                       Reproduces the headline numbers
+machines.csv                  12-month outage totals per machine
+stations.csv                  Station complex names and boroughs
+ridership.csv                 12-month entries per station complex
+asset_inventory.csv           Install year and attributes per machine
+monthly_availability.csv      Systemwide monthly uptime, 2015 to 2026
 ```
 
 Run the analysis:
 
 ```bash
 pip install pandas numpy
-python analysis/analysis.py
+python analysis.py
 ```
 
 ## Limits
